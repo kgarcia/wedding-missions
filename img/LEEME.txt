@@ -1,0 +1,16 @@
+Pon aquí las fotos originales de los memes con ESTOS nombres exactos
+(minúsculas; sirve .jpg, .jpeg, .png, .webp o .gif):
+
+  gato.jpg       → Mujer gritándole al gato (Woman Yelling at a Cat)
+  novio.jpg      → Novio distraído (Distracted Boyfriend)
+  fine.jpg       → This is Fine
+  spiderman.jpg  → Spider-Man señalándose
+  disaster.jpg   → Disaster Girl
+  drake.jpg      → Drake No / Sí (Hotline Bling)
+  dicaprio.jpg   → Leonardo DiCaprio brindando
+  rollsafe.jpg   → Roll Safe
+  success.jpg    → Success Kid
+  kermit.jpg     → Kermit tomando té
+
+Si falta alguna, la app muestra la ilustración de respaldo.
+Ojo: GitHub Pages distingue mayúsculas (Drake.JPG ≠ drake.jpg).

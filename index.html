@@ -1,0 +1,3197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FBF7EF" />
+<title>¡Bienvenidos a nuestra boda! · Juegos para invitados</title>
+<meta name="description" content="Ruleta de memes y misiones secretas para los invitados de la boda." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@400;500;600;700&family=Special+Elite&family=Anton&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   PALETA Y TIPOGRAFÍA (edita aquí los colores de la boda)
+   ========================================================= */
+:root{
+  --cream:#FBF7EF; --cream-2:#F3EBDD; --paper:#FFFDF8;
+  --gold:#C8A15A; --gold-soft:#E4CF9F; --gold-deep:#A57F3B;
+  --sage:#9DB08E; --sage-light:#CBD8BF; --sage-dark:#5F7458;
+  --ink:#3B3A34; --ink-soft:#6E6A60;
+  --agent:#24302A; --agent-2:#2F3D33; --agent-3:#3E5143;
+  --radius:22px;
+  --shadow:0 10px 30px -12px rgba(80,64,30,.35);
+  --font-display:"Playfair Display", Georgia, serif;
+  --font-body:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-spy:"Special Elite", "Courier New", monospace;
+  --font-meme:"Anton", Impact, "Arial Black", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body); color:var(--ink); background:var(--cream);
+  min-height:100dvh; overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(228,207,159,.45), transparent 40%),
+    radial-gradient(circle at 100% 30%, rgba(157,176,142,.30), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(157,176,142,.25), transparent 40%);
+  background-attachment:fixed;
+}
+body.modal-open{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.icon{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+
+/* ---------- Encabezado ---------- */
+header.hero{ text-align:center; padding:calc(26px + env(safe-area-inset-top)) 12px 14px; position:relative }
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin-bottom:6px}
+.ornament::before,.ornament::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+.couple{font-family:var(--font-display);font-style:italic;font-size:1.05rem;color:var(--sage-dark);letter-spacing:.02em}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.85rem,7.5vw,2.6rem);line-height:1.08;margin:.25em 0 .3em;
+  background:linear-gradient(120deg,var(--gold-deep),var(--gold) 40%,#d9bb7a 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% auto; animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p.sub{color:var(--ink-soft);font-size:.95rem;max-width:30ch;margin:0 auto}
+.sound-btn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--sage-dark);background:rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+/* ---------- Tabs ---------- */
+.tabs-shell{position:sticky;top:0;z-index:20;padding:10px 0 12px;margin:0 -16px;padding-inline:16px;
+  background:linear-gradient(var(--cream) 70%, rgba(251,247,239,0));}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:999px;padding:5px;box-shadow:var(--shadow);border:1px solid rgba(200,161,90,.35)}
+.tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:999px;font-weight:600;font-size:.92rem;line-height:1.15;color:var(--ink-soft);transition:color .3s}
+.tab small{display:block;font-weight:500;font-size:.7rem;opacity:.8}
+.tab[aria-selected="true"]{color:#fff}
+.tab-indicator{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;
+  background:linear-gradient(135deg,var(--sage),var(--sage-dark));box-shadow:0 6px 16px -6px rgba(95,116,88,.8);
+  transition:transform .45s cubic-bezier(.65,0,.35,1), background .45s}
+.tabs[data-active="mision"] .tab-indicator{transform:translateX(100%);background:linear-gradient(135deg,var(--agent-3),var(--agent))}
+
+/* ---------- Paneles ---------- */
+.panel{animation:fadeUp .5s ease both}
+.panel[hidden]{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel-intro{text-align:center;margin:6px auto 14px;max-width:34ch}
+.panel-intro h2{font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
+.panel-intro p{color:var(--ink-soft);font-size:.9rem}
+
+/* ---------- Ruleta ---------- */
+.wheel-area{position:relative;width:min(88vw,420px);aspect-ratio:1;margin:8px auto 18px}
+.wheel-area svg.wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 24px rgba(80,64,30,.28));touch-action:manipulation;cursor:pointer}
+.pointer{position:absolute;left:50%;top:-14px;width:44px;height:56px;margin-left:-22px;z-index:3;transform-origin:50% 30%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.pointer.tick{animation:tick .12s ease-out}
+@keyframes tick{0%{transform:rotate(0)}40%{transform:rotate(-22deg)}100%{transform:rotate(0)}}
+.hub{position:absolute;inset:0;margin:auto;width:31%;height:31%;border-radius:50%;z-index:2;display:grid;place-items:center;text-align:center;
+  font-family:var(--font-display);font-weight:800;font-size:clamp(.78rem,3.4vw,1.02rem);line-height:1.05;letter-spacing:.02em;color:#fff;padding:8px;
+  background:radial-gradient(circle at 35% 30%,#e6c98a,var(--gold) 45%,var(--gold-deep));
+  box-shadow:0 0 0 6px var(--paper),0 0 0 8px rgba(200,161,90,.6),0 10px 24px rgba(0,0,0,.3), inset 0 -4px 10px rgba(0,0,0,.2);
+  transition:transform .2s, filter .2s; text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.hub:not(:disabled){animation:pulse 2.2s ease-in-out infinite}
+.hub:active:not(:disabled){transform:scale(.94)}
+.hub:disabled{filter:saturate(.6) brightness(.95);cursor:wait}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px var(--paper),0 0 0 8px rgba(200,161,90,.6),0 10px 24px rgba(0,0,0,.3), inset 0 -4px 10px rgba(0,0,0,.2)}
+  50%{box-shadow:0 0 0 6px var(--paper),0 0 0 16px rgba(200,161,90,.18),0 10px 24px rgba(0,0,0,.3), inset 0 -4px 10px rgba(0,0,0,.2)}}
+.bulb{fill:#fff6dc;transition:fill .2s}
+.wheel-area .bulb:nth-child(odd){animation:blink 1.6s infinite}
+.wheel-area .bulb:nth-child(even){animation:blink 1.6s .8s infinite}
+.wheel-area.spinning .bulb:nth-child(odd){animation-duration:.25s}
+.wheel-area.spinning .bulb:nth-child(even){animation-duration:.25s;animation-delay:.125s}
+@keyframes blink{0%,100%{fill:#fff6dc}50%{fill:#c8a15a}}
+.seg-label{font-family:var(--font-body);font-weight:600;pointer-events:none}
+
+/* ---------- Progreso / tarjetas ---------- */
+.card{background:var(--paper);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(200,161,90,.25)}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.progress-head h3{font-family:var(--font-display);font-size:1.1rem}
+.progress-head span{font-weight:600;color:var(--sage-dark)}
+.bar{height:10px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .6s cubic-bezier(.65,0,.35,1)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;padding:6px 10px;border-radius:99px;background:var(--cream-2);color:var(--ink-soft);border:1px solid transparent;transition:.3s}
+.chip.done{background:#EAF0E3;color:var(--sage-dark);border-color:var(--sage-light);font-weight:600}
+.hint{font-size:.8rem;color:var(--ink-soft);text-align:center;margin-top:12px}
+
+/* ---------- Modo agente ---------- */
+.spy-zone{background:radial-gradient(circle at 50% 0%, #3a4b3e, var(--agent) 70%);border-radius:28px;padding:20px 14px 22px;color:#EDE6D3;box-shadow:0 20px 40px -18px rgba(20,30,22,.8);position:relative;overflow:hidden}
+.spy-zone::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.spy-zone .panel-intro h2{font-family:var(--font-spy);color:var(--gold-soft);letter-spacing:.04em}
+.spy-zone .panel-intro p{color:#C9C3B1}
+.spy-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-spy);font-size:.75rem;letter-spacing:.18em;color:var(--gold);border:1px dashed rgba(200,161,90,.6);padding:4px 10px;border-radius:6px;margin-bottom:8px}
+.spy-zone .hub{font-family:var(--font-spy);font-weight:400;background:radial-gradient(circle at 35% 30%,#4d6151,var(--agent-2) 55%,#141b16);color:var(--gold-soft);
+  box-shadow:0 0 0 6px #1a221c,0 0 0 8px rgba(200,161,90,.7),0 10px 24px rgba(0,0,0,.5)}
+.spy-zone .hub:not(:disabled){animation:pulseSpy 2.2s ease-in-out infinite}
+@keyframes pulseSpy{50%{box-shadow:0 0 0 6px #1a221c,0 0 0 16px rgba(200,161,90,.15),0 10px 24px rgba(0,0,0,.5)}}
+.spy-zone .seg-label{font-family:var(--font-spy);font-weight:400}
+.radar{transform-origin:200px 200px;animation:radar 4s linear infinite;pointer-events:none}
+@keyframes radar{to{transform:rotate(360deg)}}
+
+.active-mission{margin-top:16px;background:#F6EEDB;color:var(--ink);border-radius:16px;padding:16px;position:relative;font-family:var(--font-spy);
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.6);border:1px solid #d9c79c}
+.active-mission h4{font-size:.75rem;letter-spacing:.2em;color:#9b2c2c;margin-bottom:6px}
+.active-mission h3{font-size:1.15rem;margin-bottom:6px}
+.active-mission p{font-family:var(--font-body);font-size:.88rem;color:#4d473b}
+.am-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.spy-stats{text-align:center;font-family:var(--font-spy);font-size:.82rem;color:#C9C3B1;margin-top:14px;letter-spacing:.05em}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:14px;font-weight:600;font-size:.95rem;transition:transform .15s, box-shadow .2s, background .2s;width:100%}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--sage),var(--sage-dark));color:#fff;box-shadow:0 8px 18px -8px rgba(95,116,88,.9)}
+.btn-gold{background:linear-gradient(135deg,#d8b874,var(--gold-deep));color:#fff;box-shadow:0 8px 18px -8px rgba(165,127,59,.9)}
+.btn-ghost{background:var(--cream-2);color:var(--ink)}
+.btn-sm{padding:9px 12px;font-size:.82rem;border-radius:10px;width:auto}
+.btn-link{background:none;color:var(--ink-soft);text-decoration:underline;font-size:.82rem;font-weight:500;padding:8px;width:auto}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(36,32,24,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .3s;padding:0}
+.overlay.show{opacity:1}
+.overlay[hidden]{display:none}
+.modal{width:100%;max-width:520px;max-height:92dvh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));position:relative;
+  transform:translateY(40px) scale(.98);transition:transform .45s cubic-bezier(.2,1.2,.4,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.overlay.show .modal{transform:none}
+@media (min-width:600px){.overlay{align-items:center;padding:20px}.modal{border-radius:26px}}
+.close-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cream-2);color:var(--ink-soft);z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+.modal h2{font-family:var(--font-display);font-size:1.6rem;line-height:1.15;margin:6px 40px 12px 0}
+.meme-visual{border-radius:16px;overflow:hidden;background:#000;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);animation:popIn .5s .1s cubic-bezier(.2,1.4,.4,1) both}
+.meme-visual img,.meme-visual svg{display:block;width:100%;height:auto}
+.meme-visual img{max-height:52dvh;object-fit:contain;background:#111}
+@keyframes popIn{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:99px;background:#EAF0E3;color:var(--sage-dark)}
+.pill.gold{background:#F6EDD8;color:var(--gold-deep)}
+.modal h3{font-size:.95rem;margin:14px 0 6px;color:var(--sage-dark)}
+.modal .instructions{font-size:.98rem;line-height:1.55}
+.modal-actions{display:grid;gap:10px;margin-top:18px}
+.share-note{text-align:center;font-size:.8rem;color:var(--ink-soft);margin-top:10px}
+
+/* Expediente secreto */
+.modal.dossier{background:#F4EAD3;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.6),transparent 40%),repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 1px,transparent 1px 28px);font-family:var(--font-spy);color:#2d2a22}
+.dossier .tab-label{display:inline-block;background:#d9c79c;padding:6px 14px;border-radius:8px 8px 0 0;font-size:.72rem;letter-spacing:.2em;margin:-4px 0 0}
+.dossier .sheet{border:2px solid #2d2a22;border-radius:4px 10px 10px 10px;padding:18px 16px 16px;position:relative;background:rgba(255,253,245,.6)}
+.dossier .file-no{font-size:.75rem;letter-spacing:.12em;color:#6b5f45;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #8a7a58;padding-bottom:8px;margin-bottom:12px}
+.dossier h2{font-family:var(--font-spy);font-size:1.45rem;margin:4px 0 10px;min-height:1.4em}
+.dossier .instructions{font-family:var(--font-body);font-size:.98rem;color:#3a352a}
+.dossier .redacted{display:inline-block;background:#2d2a22;color:transparent;border-radius:2px;user-select:none}
+.stamp{position:absolute;top:-18px;right:52px;background:rgba(244,234,211,.85);font-family:var(--font-spy);font-size:.95rem;letter-spacing:.12em;color:#a52a2a;border:3px double #a52a2a;padding:4px 10px;border-radius:6px;
+  transform:rotate(12deg);opacity:0;animation:stamp .5s .5s cubic-bezier(.2,1.6,.4,1) forwards;mix-blend-mode:multiply;pointer-events:none}
+@keyframes stamp{from{opacity:0;transform:rotate(12deg) scale(2.2)}to{opacity:.85;transform:rotate(12deg) scale(1)}}
+.dossier .footnote{font-size:.72rem;color:#6b5f45;margin-top:12px;font-style:italic}
+.dossier .close-x{background:#e4d5b0}
+
+/* ---------- Toast / pie ---------- */
+.qr-box{background:#fff;border-radius:18px;padding:16px;margin:14px auto 10px;max-width:280px;box-shadow:inset 0 0 0 1px rgba(200,161,90,.35)}
+.qr-box svg{display:block;width:100%;height:auto}
+.url-line{font-size:.82rem;color:var(--ink-soft);word-break:break-all;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:70;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;font-weight:500;
+  transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--ink-soft);font-size:.8rem;margin-top:28px}
+footer .heart{color:#c76b6b}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Ícono reutilizable (Lucide, inline para que funcione sin internet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <button class="sound-btn" id="soundBtn" aria-label="Activar o silenciar sonido"><svg class="icon"><use href="#i-vol"/></svg></button>
+    <div class="ornament"><svg class="icon"><use href="#i-heart"/></svg></div>
+    <div class="couple" id="coupleTxt"></div>
+    <h1 id="titleTxt"></h1>
+    <p class="sub" id="subtitleTxt"></p>
+  </header>
+
+  <div class="tabs-shell">
+    <div class="tabs" role="tablist" id="tabs" data-active="memes">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-memes" aria-controls="panel-memes" aria-selected="true" data-tab="memes">
+        <svg class="icon"><use href="#i-camera"/></svg><span>Ruleta de Memes<small>Photo Challenge</small></span>
+      </button>
+      <button class="tab" role="tab" id="tab-mision" aria-controls="panel-mision" aria-selected="false" data-tab="mision">
+        <svg class="icon"><use href="#i-shield"/></svg><span>Misión Secreta<small>Agente de boda</small></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MODO 1: MEMES ================= -->
+  <section class="panel" id="panel-memes" role="tabpanel" aria-labelledby="tab-memes">
+    <div class="panel-intro">
+      <h2>Imita el meme 📸</h2>
+      <p>Gira la ruleta, reúne a tu mesa y recrea el meme que te toque. ¡Mientras más dramático, mejor!</p>
+    </div>
+    <div class="wheel-area" id="memeWheelArea">
+      <svg class="pointer" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54 L4 14 A20 20 0 1 1 40 14 Z" fill="#C8A15A" stroke="#fff" stroke-width="3"/><circle cx="22" cy="18" r="7" fill="#fff"/></svg>
+      <svg class="wheel" viewBox="0 0 400 400" id="memeWheel" role="img" aria-label="Ruleta de memes"></svg>
+      <button class="hub" id="memeSpin">¡GIRAR<br>RULETA!</button>
+    </div>
+    <div class="card">
+      <div class="progress-head"><h3>Tus retos completados</h3><span id="memeCount">0/10</span></div>
+      <div class="bar"><i id="memeBar"></i></div>
+      <div class="chips" id="memeChips"></div>
+    </div>
+    <p class="hint" id="hashtagHint"></p>
+  </section>
+
+  <!-- ================= MODO 2: MISIÓN SECRETA ================= -->
+  <section class="panel" id="panel-mision" role="tabpanel" aria-labelledby="tab-mision" hidden>
+    <div class="spy-zone">
+      <div class="panel-intro">
+        <span class="spy-badge"><svg class="icon"><use href="#i-target"/></svg>TOP SECRET</span>
+        <h2>Tu misión, si decides aceptarla…</h2>
+        <p>Gira la ruleta para recibir una de 30 misiones secretas. Nadie puede saber cuál es la tuya. 🤫</p>
+      </div>
+      <div class="wheel-area" id="spyWheelArea">
+        <svg class="pointer" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54 L4 14 A20 20 0 1 1 40 14 Z" fill="#C8A15A" stroke="#1a221c" stroke-width="3"/><circle cx="22" cy="18" r="7" fill="#1a221c"/></svg>
+        <svg class="wheel" viewBox="0 0 400 400" id="spyWheel" role="img" aria-label="Ruleta de misiones secretas"></svg>
+        <button class="hub" id="spySpin">¡GIRAR<br>RULETA!</button>
+      </div>
+      <div id="activeMission"></div>
+      <p class="spy-stats" id="spyStats"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Hecho con <span class="heart">♥</span> para <span id="footerCouple"></span></p>
+    <button class="btn btn-ghost btn-sm" id="shareBtn" style="margin:12px auto 4px"><svg class="icon"><use href="#i-qr"/></svg>Compartir la app (QR)</button><br>
+    <button class="btn-link" id="resetBtn">Reiniciar mi progreso</button>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Librería QR: qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) — incluida para funcionar sin internet -->
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* =====================================================================
+   1) CONFIGURACIÓN GENERAL — edita estos textos libremente
+   ===================================================================== */
+const CONFIG = {
+  couple:   "José & Valentina",                      // Nombres de los novios ("" para ocultar)
+  title:    "¡Bienvenidos a nuestra boda!",
+  subtitle: "Gira la ruleta, cumple el reto y ayúdanos a llenar la noche de recuerdos.",
+  hashtag:  "#JoseYValentina",                  // Hashtag para compartir fotos ("" para ocultar)
+  soundOnByDefault: true,
+  imageFolder: "img/",
+  appUrl: "https://kgarcia.github.io/wedding-missions/", // URL pública para el QR ("" = usa la dirección actual)                           // Carpeta con las fotos originales de los memes
+};
+
+/* =====================================================================
+   2) MEMES — 10 retos fotográficos
+   - short: texto corto que aparece en la ruleta
+   - FOTO ORIGINAL: guarda la imagen en la carpeta img/ con el id del meme
+     como nombre (img/gato.jpg, img/novio.jpg, img/drake.png…; sirve .jpg,
+     .jpeg, .png, .webp o .gif) y aparecerá automáticamente.
+     O pon una URL/ruta en imageUrl para usar otra ubicación.
+     Si no hay foto, se muestra la ilustración de respaldo (art).
+   - art: ilustración tipo meme (emoji + texto). e = emoji, t = texto,
+     x / y = posición en % del panel, s = tamaño, flip = espejo.
+   ===================================================================== */
+const MEMES_DATA = [
+  {
+    id: "gato", short: "Mujer vs. Gato",
+    name: "Mujer gritándole al gato",
+    subtitle: "Woman Yelling at a Cat",
+    people: "3 personas", imageUrl: "",
+    instructions: "Dos personas en la mesa: una señala dramáticamente con cara de indignación mientras otra la sostiene, y una tercera persona al frente pone cara de confusión absoluta frente a un plato de ensalada.",
+    art: { layout: "split-h", panels: [
+      { bg: "#E9DCC8", caption: "LA TÍA", items: [ {e:"😫",x:32,y:46,s:96}, {e:"😟",x:74,y:42,s:58}, {e:"👉",x:72,y:74,s:46} ] },
+      { bg: "#DCE5D3", caption: "YO Y MI ENSALADA", items: [ {e:"😼",x:50,y:42,s:100}, {e:"🥗",x:50,y:76,s:52} ] },
+    ]},
+  },
+  {
+    id: "novio", short: "Novio distraído",
+    name: "Novio distraído",
+    subtitle: "Distracted Boyfriend",
+    people: "3 personas", imageUrl: "",
+    instructions: "Tres personas caminando o posando: una mira embobada a otra persona que pasa, mientras su acompañante la mira con cara de total indignación.",
+    art: { layout: "single", panels: [
+      { bg: "#EDE3D2", items: [
+        {e:"💃",x:18,y:50,s:92}, {e:"😍",x:52,y:48,s:92,flip:true}, {e:"😠",x:84,y:50,s:86},
+        {t:"LA PISTA",x:18,y:86,s:20}, {t:"YO",x:52,y:86,s:20}, {t:"MI CENA",x:84,y:86,s:20},
+      ]},
+    ]},
+  },
+  {
+    id: "fine", short: "This is Fine",
+    name: "This is Fine",
+    subtitle: "El perrito en llamas",
+    people: "Toda la mesa", imageUrl: "",
+    instructions: "Una persona sentada súper tranquila tomando su copa con una sonrisa relajada mientras los demás de la mesa hacen gestos de caos/fuego alrededor.",
+    art: { layout: "single", top: "THIS IS FINE", bottom: "(LA MESA AL TERCER BRINDIS)", panels: [
+      { bg: "#F0B66A", items: [
+        {e:"🔥",x:12,y:40,s:62}, {e:"🔥",x:88,y:38,s:66}, {e:"🔥",x:22,y:75,s:50}, {e:"🔥",x:80,y:76,s:54},
+        {e:"🐶",x:46,y:56,s:104}, {e:"🥂",x:66,y:66,s:46},
+      ]},
+    ]},
+  },
+  {
+    id: "spiderman", short: "Spider-Man",
+    name: "Spider-Man señalándose",
+    subtitle: "Spider-Man Pointing",
+    people: "2–3 personas", imageUrl: "",
+    instructions: "Dos o tres invitados que tengan ropa del mismo color (o trajes parecidos) apuntándose mutuamente con cara de sorpresa.",
+    art: { layout: "single", top: "¿TÚ TAMBIÉN VINISTE DE AZUL?", panels: [
+      { bg: "#D3DDEB", items: [
+        {e:"😲",x:24,y:58,s:96}, {e:"👉",x:42,y:62,s:50}, {e:"👈",x:58,y:62,s:50}, {e:"😲",x:76,y:58,s:96},
+      ]},
+    ]},
+  },
+  {
+    id: "disaster", short: "Disaster Girl",
+    name: "Disaster Girl",
+    subtitle: "La niña sonriendo frente al incendio",
+    people: "1 + toda la mesa", imageUrl: "",
+    instructions: "Una persona en primer plano mirando a la cámara con una sonrisa malévola/pícara mientras detrás de ella la mesa hace un desastre o brinda descontroladamente.",
+    art: { layout: "single", bottom: "YO VIENDO A LA MESA 7 EN EL OPEN BAR", panels: [
+      { bg: "#E8C3A0", items: [
+        {e:"🔥",x:14,y:30,s:44}, {e:"🍾",x:30,y:26,s:40}, {e:"🥳",x:44,y:32,s:40}, {e:"🔥",x:22,y:52,s:40}, {e:"🎉",x:36,y:52,s:40},
+        {e:"😏",x:68,y:54,s:124},
+      ]},
+    ]},
+  },
+  {
+    id: "drake", short: "Drake No / Sí",
+    name: "Drake diciendo No / Sí",
+    subtitle: "Hotline Bling",
+    people: "1 persona (2 fotos)", imageUrl: "",
+    instructions: "Haz un collage de dos fotos: en la primera rechazas con la mano y cara de asco un vaso de agua; en la segunda apuntas con el dedo y sonrisa gigante a una copa de trago.",
+    art: { layout: "split-v", panels: [
+      { bg: "#F2DFB0", items: [ {e:"🙅",x:22,y:52,s:82}, {t:"UN VASO DE AGUA 💧",x:66,y:52,s:22,fill:"#2b2b2b",stroke:"none"} ] },
+      { bg: "#E3ECD7", items: [ {e:"😄",x:14,y:52,s:70}, {e:"👉",x:32,y:56,s:48}, {t:"UNA COPA DE TRAGO 🍸",x:68,y:52,s:22,fill:"#2b2b2b",stroke:"none"} ] },
+    ]},
+  },
+  {
+    id: "dicaprio", short: "DiCaprio",
+    name: "Leonardo DiCaprio brindando",
+    subtitle: "Gatsby Toast",
+    people: "1 persona", imageUrl: "",
+    instructions: "Posa elegante levantando tu copa hacia la cámara con una sonrisa confiada y gesto de aprobación total.",
+    art: { layout: "single", top: "POR LOS NOVIOS", bottom: "SALUD, VIEJO AMIGO", panels: [
+      { bg: "#1F2A44", items: [
+        {e:"✨",x:14,y:30,s:36}, {e:"🎆",x:86,y:30,s:44}, {e:"✨",x:84,y:76,s:30},
+        {e:"🥂",x:36,y:50,s:84}, {e:"😏",x:62,y:56,s:110},
+      ]},
+    ]},
+  },
+  {
+    id: "rollsafe", short: "Roll Safe",
+    name: "El tipo pensando",
+    subtitle: "Roll Safe",
+    people: "1 persona", imageUrl: "",
+    instructions: "Mira a la cámara con una sonrisa de genio mientras te tocas la sien con el dedo índice como si acabaras de tener la idea del siglo.",
+    art: { layout: "single", top: "NO SE TE ACABA LA COPA", bottom: "SI NUNCA DEJAS DE BRINDAR", panels: [
+      { bg: "#C9D4C0", items: [ {e:"😏",x:54,y:54,s:124}, {e:"👆",x:30,y:40,s:58} ] },
+    ]},
+  },
+  {
+    id: "success", short: "Success Kid",
+    name: "Success Kid",
+    subtitle: "El bebé del éxito",
+    people: "1 persona", imageUrl: "",
+    instructions: "Mira hacia el horizonte con cara de determinación absoluta y el puño cerrado en señal de victoria frente a ti.",
+    art: { layout: "single", top: "LLEGUÉ A LA BODA A TIEMPO", bottom: "Y ME TOCÓ LA MEJOR MESA", panels: [
+      { bg: "#B8D0E6", items: [ {e:"🏖️",x:16,y:76,s:40}, {e:"👶",x:50,y:54,s:118}, {e:"✊",x:72,y:68,s:56} ] },
+    ]},
+  },
+  {
+    id: "kermit", short: "Kermit y su té",
+    name: "Kermit tomando té",
+    subtitle: "But That's None of My Business",
+    people: "1 persona", imageUrl: "",
+    instructions: "Toma un sorbo de tu copa con cara de inocencia total mirando hacia un lado como quien acaba de escuchar el mejor chisme de la boda.",
+    art: { layout: "single", top: "EL TÍO YA VA EN SU QUINTA COPA", bottom: "PERO ESE NO ES MI PROBLEMA", panels: [
+      { bg: "#D4E4C2", items: [ {e:"🐸",x:46,y:54,s:118}, {e:"🍵",x:70,y:66,s:54} ] },
+    ]},
+  },
+];
+
+/* =====================================================================
+   3) MISIONES SECRETAS — 30 misiones
+   ===================================================================== */
+const MISSIONS_DATA = [
+  { id: 1,  title: "El detective de historias", text: "Averigua cómo conoció a los novios la persona sentada a tu izquierda (no vale alguien de tu familia o grupo)." },
+  { id: 2,  title: "El coleccionista de consejos", text: "Consigue un consejo matrimonial de la pareja que lleve más años casada en la fiesta y escríbelo en una servilleta para los novios." },
+  { id: 3,  title: "El fotógrafo infiltrado", text: "Tómate una selfie con alguien de otra mesa que lleve puesta una prenda del mismo color que tú." },
+  { id: 4,  title: "Choque de copas", text: "Encuentra a alguien que haya viajado desde más lejos para venir a la boda y brinda con esa persona." },
+  { id: 5,  title: "El crítico gastronómico", text: "Convence a tres personas de otra mesa de que la comida que están sirviendo es una receta secreta de la abuela del novio." },
+  { id: 6,  title: "El guardaespaldas", text: "Cada vez que alguien haga sonar su copa con un cubierto para que los novios se besen, ponte de pie y aplaude como en la final del mundial." },
+  { id: 7,  title: "El infiltrado en la pista", text: "Saca a bailar a alguien con quien aún no hayas hablado en toda la noche (mínimo una canción completa)." },
+  { id: 8,  title: "La palabra secreta", text: "Logra que tres personas distintas digan la palabra \"palta\" (o \"aguacate\") en una conversación normal sin que sospechen que es un reto." },
+  { id: 9,  title: "El paparazzi", text: "Consigue una foto en la que salgan los dos novios riéndose a carcajadas sin posar y compártela con ellos." },
+  { id: 10, title: "El coreógrafo", text: "Inicia un trencito o una ronda de baile cuando suene tu canción favorita." },
+  { id: 11, title: "Agente doble", text: "Inventa un apodo épico para el novio o la novia y logra que al menos dos personas de tu mesa lo usen durante la cena." },
+  { id: 12, title: "El brindis inesperado", text: "Si estás cerca de los novios cuando brinden, grita con mucha seguridad: \"¡Por los próximos 50 años!\" antes de que choquen las copas." },
+  { id: 13, title: "El imitador sutil", text: "Durante 5 minutos, imita discretamente la postura o los gestos de la persona que tienes enfrente en la mesa sin que se dé cuenta." },
+  { id: 14, title: "Misión DJ", text: "Ve a pedirle al DJ una canción clásica que haga que toda tu mesa se levante a bailar, y asegúrate de que se levanten." },
+  { id: 15, title: "El mensajero", text: "Escribe una predicción graciosa para los novios dentro de 10 años en una servilleta y déjala en la mesa principal antes de irte." },
+  { id: 16, title: "El historiador oficial", text: "Encuentra a alguien de la familia del novio (si eres invitado de la novia) o viceversa, y pídele que te cuente una anécdota vergonzosa de infancia de alguno de los novios." },
+  { id: 17, title: "El crítico de cine", text: "Convence a alguien de otra mesa de que los novios se conocieron haciendo fila para el casting de un reality show (o en una situación totalmente inventada) y mantén la cara seria." },
+  { id: 18, title: "Choque de generaciones", text: "Tómate una foto brindando con la persona más joven y la persona mayor que encuentres cerca de tu mesa." },
+  { id: 19, title: "El traductor", text: "Durante la próxima conversación que tengas, mete al menos tres palabras en otro idioma (francés, inglés, italiano o japonés) como si fuera lo más normal del mundo." },
+  { id: 20, title: "El catador experto", text: "Haz una cata súper profesional y dramática de tu bebida (oliendo la copa, girándola y comentando \"notas de madera y frutos rojos\") frente a alguien que no conozcas." },
+  { id: 21, title: "El guardián del ramo / liga", text: "Averigua quiénes son los solteros más entusiastas de tu mesa y convéncelos de que hoy es su noche de suerte para atrapar el ramo o la liga." },
+  { id: 22, title: "El reportero de boda", text: "Acércate a dos personas que no conozcas y hazles una entrevista rápida tipo alfombra roja preguntándoles: \"¿Qué es lo mejor que ha pasado en la fiesta hasta ahora?\"." },
+  { id: 23, title: "Misión saludo secreto", text: "Inventa un saludo de manos complejo (con chasquido, choque de codos o giro) con alguien de tu mesa y úsenlo cada vez que se crucen en la fiesta." },
+  { id: 24, title: "El guardaespaldas del pastel", text: "Cuando vayan a cortar la torta/pastel, ponte en pose de agente del Servicio Secreto (mano en el oído como con audífono) vigilando que nadie se acerque demasiado." },
+  { id: 25, title: "El cazador de tocayos", text: "Encuentra a alguien en la fiesta que tenga tu mismo nombre, tu mismo mes de cumpleaños o tu mismo signo zodiacal, y brinden por eso." },
+  { id: 26, title: "El maestro de ceremonias", text: "Propón un brindis espontáneo en tu mesa por el motivo más absurdo posible (por ejemplo: \"¡Por los que llegaron puntual!\" o \"¡Por el que diseñó los centros de mesa!\")." },
+  { id: 27, title: "El paso prohibido", text: "Enséñale un paso de baile ridículo a alguien de otra mesa y rétalo a hacerlo cuando empiece la próxima canción movida." },
+  { id: 28, title: "El coleccionista de firmas", text: "Consigue que al menos 5 personas de mesas distintas firmen o dibujen algo en una servilleta para entregársela como recuerdo a los novios." },
+  { id: 29, title: "El viajero del tiempo", text: "Pregúntale a tres personas distintas qué creen que van a estar haciendo los novios exactamente dentro de un año." },
+  { id: 30, title: "El alma del karaoke", text: "Cuando suene una canción que todos se sepan, canta el coro a todo pulmón mirando fijamente a alguien de otra mesa hasta que cante contigo." },
+];
+
+/* =====================================================================
+   4) A partir de aquí: lógica de la app (no necesitas tocarla)
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rand = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 2 ** 32; };
+const randInt = (n) => Math.floor(rand() * n);
+const mod = (a, n) => ((a % n) + n) % n;
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ---------- Almacenamiento seguro ---------- */
+const KEYS = { memes: "boda.memesDone.v1", mission: "boda.activeMission.v1", missionsDone: "boda.missionsDone.v1", sound: "boda.sound.v1" };
+const store = {
+  get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch { return fb; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+/* ---------- Sonido (Web Audio, sin archivos) ---------- */
+const Sound = (() => {
+  let ctx = null, on = store.get(KEYS.sound, CONFIG.soundOnByDefault);
+  const ensure = () => { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} } if (ctx && ctx.state === "suspended") ctx.resume(); return ctx; };
+  const beep = (freq, dur = 0.03, vol = 0.05, type = "triangle", when = 0) => {
+    if (!on || !ensure()) return;
+    const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+  };
+  return {
+    get on() { return on; },
+    toggle() { on = !on; store.set(KEYS.sound, on); if (on) ensure(); return on; },
+    unlock: ensure,
+    tick: () => beep(1400 + rand() * 200, 0.025, 0.04, "square"),
+    win: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.22, 0.07, "triangle", i * 0.09)),
+    spy: () => [392, 466, 587, 784].forEach((f, i) => beep(f, 0.25, 0.06, "sawtooth", i * 0.11)),
+    ok: () => [784, 1175].forEach((f, i) => beep(f, 0.15, 0.06, "sine", i * 0.08)),
+  };
+})();
+
+/* ---------- Confeti (motor propio en canvas: funciona sin internet) ---------- */
+const Confetti = (() => {
+  const cv = $("#confetti"), cx = cv.getContext("2d");
+  let parts = [], raf = null, dpr = 1;
+  const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+  addEventListener("resize", resize); resize();
+  const DEFAULT = ["#C8A15A", "#E4CF9F", "#9DB08E", "#5F7458", "#FFFFFF", "#F2C6C2"];
+  function burst({ x = 0.5, y = 0.45, count = 90, angle = 90, spread = 70, power = 13, colors = DEFAULT } = {}) {
+    if (reduceMotion) return;
+    for (let i = 0; i < count; i++) {
+      const a = (angle + (rand() - 0.5) * spread) * Math.PI / 180, v = power * (0.55 + rand() * 0.6);
+      parts.push({ x: x * innerWidth, y: y * innerHeight, vx: Math.cos(a) * v, vy: -Math.sin(a) * v,
+        w: 6 + rand() * 6, h: 8 + rand() * 8, rot: rand() * 6.28, vr: (rand() - 0.5) * 0.35,
+        tilt: rand() * 6.28, vt: 0.05 + rand() * 0.1, color: colors[randInt(colors.length)],
+        shape: rand() < 0.2 ? "circle" : rand() < 0.1 ? "heart" : "rect", life: 0, max: 160 + rand() * 80 });
+    }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function heart(s) { cx.beginPath(); cx.moveTo(0, s * .3); cx.bezierCurveTo(-s, -s * .4, -s * .4, -s, 0, -s * .4); cx.bezierCurveTo(s * .4, -s, s, -s * .4, 0, s * .3); cx.fill(); }
+  function loop() {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < p.max && p.y < innerHeight + 40);
+    for (const p of parts) {
+      p.life++; p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx + Math.sin(p.tilt) * 0.6; p.y += p.vy; p.rot += p.vr; p.tilt += p.vt;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, (p.max - p.life) / 40); cx.fillStyle = p.color;
+      if (p.shape === "circle") { cx.beginPath(); cx.arc(0, 0, p.w / 2.4, 0, 6.28); cx.fill(); }
+      else if (p.shape === "heart") heart(p.w * .9);
+      else { cx.scale(1, Math.cos(p.tilt)); cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      cx.restore();
+    }
+    raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0, 0, innerWidth, innerHeight), null);
+  }
+  return {
+    celebrate(colors) {
+      burst({ x: 0.5, y: 0.22, count: 70, spread: 360, power: 10, colors });
+      setTimeout(() => { burst({ x: 0, y: 0.75, angle: 60, spread: 50, power: 17, colors }); burst({ x: 1, y: 0.75, angle: 120, spread: 50, power: 17, colors }); }, 180);
+    },
+    small(colors) { burst({ x: 0.5, y: 0.7, count: 60, spread: 80, power: 14, colors }); },
+  };
+})();
+
+/* ---------- Ruleta (SVG + física de giro) ---------- */
+class Wheel {
+  constructor({ svg, area, button, labels, colors, textColors, fontSize, labelOffset = 18, duration = 5200, spy = false, onEnd }) {
+    Object.assign(this, { svg, area, button, labels, colors, textColors, fontSize, labelOffset, duration, spy, onEnd });
+    this.n = labels.length; this.seg = 360 / this.n; this.rotation = 0; this.spinning = false; this.last = -1;
+    this.pointer = area.querySelector(".pointer");
+    this.draw();
+    button.addEventListener("click", () => this.spin());
+    svg.addEventListener("click", () => this.spin());
+  }
+  pt(r, deg) { const a = deg * Math.PI / 180; return [200 + r * Math.sin(a), 200 - r * Math.cos(a)]; }
+  draw() {
+    const R = 184, svg = this.svg, frame = this.spy ? "#141b16" : "#FFFDF8", ring = this.spy ? "#C8A15A" : "#C8A15A";
+    let html = `<circle cx="200" cy="200" r="198" fill="${ring}"/><circle cx="200" cy="200" r="191" fill="${frame}"/>`;
+    html += `<g id="${svg.id}-rotor">`;
+    for (let i = 0; i < this.n; i++) {
+      const a1 = i * this.seg, a2 = (i + 1) * this.seg, [x1, y1] = this.pt(R, a1), [x2, y2] = this.pt(R, a2);
+      const color = this.colors[i % this.colors.length], tc = this.textColors[i % this.textColors.length];
+      html += `<path d="M200 200 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${this.seg > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${color}" stroke="${this.spy ? "#141b16" : "#FFFDF8"}" stroke-width="${this.spy ? 1 : 2}"/>`;
+      const c = a1 + this.seg / 2;
+      html += `<text class="seg-label" transform="rotate(${c - 90} 200 200)" x="${200 + R - this.labelOffset}" y="200" text-anchor="end" dominant-baseline="central" font-size="${this.fontSize}" fill="${tc}">${esc(this.labels[i])}</text>`;
+    }
+    if (this.spy) {
+      html += `<circle cx="200" cy="200" r="118" fill="none" stroke="rgba(200,161,90,.35)" stroke-dasharray="3 5"/>`;
+    }
+    html += `</g>`;
+    if (this.spy) html += `<g class="radar"><path d="M200 200 L200 16 A184 184 0 0 1 292 41 Z" fill="rgba(200,161,90,.10)"/></g>`;
+    // Luces del borde
+    html += `<g>`; for (let i = 0; i < 24; i++) { const [x, y] = this.pt(194.5, i * 15); html += `<circle class="bulb" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>`; } html += `</g>`;
+    svg.innerHTML = html;
+    this.rotor = svg.querySelector(`#${svg.id}-rotor`);
+    this.fitLabels();
+    if (document.fonts) document.fonts.ready.then(() => this.fitLabels());
+  }
+  // Reduce el tamaño de los textos largos para que no choquen con el botón central
+  fitLabels() {
+    const maxLen = 184 - this.labelOffset - 62 - 10;
+    this.svg.querySelectorAll(".seg-label").forEach(t => {
+      t.setAttribute("font-size", this.fontSize);
+      try { const w = t.getComputedTextLength(); if (w > maxLen) t.setAttribute("font-size", (this.fontSize * maxLen / w).toFixed(2)); } catch {}
+    });
+  }
+  setRotation(deg) { this.rotation = deg; this.rotor.setAttribute("transform", `rotate(${deg} 200 200)`); }
+  indexAt(deg) { return Math.floor(mod(-deg, 360) / this.seg) % this.n; }
+  // Aceleración cuadrática suave (12%) + desaceleración larga (quártica), con velocidad continua
+  ease(t) { const a = 0.12, k = 2 / (a * (1 + a)), pa = k * a * a; if (t < a) return k * t * t; const u = (t - a) / (1 - a); return pa + (1 - pa) * (1 - Math.pow(1 - u, 4)); }
+  spin(forceIndex) {
+    if (this.spinning) return;
+    Sound.unlock();
+    let target = forceIndex ?? randInt(this.n);
+    if (forceIndex == null && target === this.last && this.n > 2) target = randInt(this.n); // evita repetir seguido
+    this.last = target; this.spinning = true; this.button.disabled = true; this.area.classList.add("spinning");
+    const start = this.rotation, spins = 6 + randInt(3);
+    const landing = target * this.seg + this.seg / 2 + (rand() - 0.5) * this.seg * 0.6;
+    let end = start - mod(start, 360) + spins * 360 + mod(360 - landing, 360);
+    if (end - start < spins * 360 * 0.9) end += 360;
+    const dur = reduceMotion ? 300 : this.duration + randInt(900);
+    const t0 = performance.now(); let lastIdx = this.indexAt(start);
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      this.setRotation(start + (end - start) * this.ease(t));
+      const idx = this.indexAt(this.rotation);
+      if (idx !== lastIdx) { lastIdx = idx; Sound.tick(); this.pointer.classList.remove("tick"); void this.pointer.offsetWidth; this.pointer.classList.add("tick"); }
+      if (t < 1) requestAnimationFrame(frame);
+      else {
+        this.spinning = false; this.button.disabled = false; this.area.classList.remove("spinning");
+        if (navigator.vibrate) navigator.vibrate(40);
+        setTimeout(() => this.onEnd(this.indexAt(this.rotation)), 250);
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+}
+
+/* ---------- Ilustración tipo meme en SVG ---------- */
+function wrapText(str, max) {
+  const words = String(str).split(" "), lines = []; let line = "";
+  for (const w of words) { if ((line + " " + w).trim().length > max && line) { lines.push(line); line = w; } else line = (line + " " + w).trim(); }
+  if (line) lines.push(line); return lines;
+}
+function memeText(str, x, y, size, opts = {}) {
+  const lines = wrapText(str, opts.max || 24), lh = size * 1.08, y0 = y - ((lines.length - 1) * lh) / 2;
+  const fill = opts.fill || "#fff", stroke = opts.stroke ?? "#000";
+  return `<text x="${x}" y="${y0}" text-anchor="middle" dominant-baseline="central" font-family="Anton, Impact, 'Arial Black', sans-serif" font-size="${size}" fill="${fill}" ${stroke !== "none" ? `stroke="${stroke}" stroke-width="${size / 6}" paint-order="stroke" stroke-linejoin="round"` : ""} letter-spacing=".5">` +
+    lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("") + `</text>`;
+}
+function renderMemeArt(m) {
+  if (m.imageUrl) return `<img src="${esc(m.imageUrl)}" alt="${esc(m.name)}" loading="lazy">`;
+  const W = 400, H = 300, { layout, panels, top, bottom } = m.art;
+  const boxes = layout === "split-h" ? [[0, 0, W / 2, H], [W / 2, 0, W / 2, H]]
+              : layout === "split-v" ? [[0, 0, W, H / 2], [0, H / 2, W, H / 2]] : [[0, 0, W, H]];
+  let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="${SVGNS}" role="img" aria-label="Ilustración del meme ${esc(m.name)}">`;
+  panels.forEach((p, i) => {
+    const [bx, by, bw, bh] = boxes[i];
+    out += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${p.bg}"/>`;
+    out += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="url(#vig)"/>`;
+    p.items.forEach(it => {
+      const x = bx + bw * it.x / 100, y = by + bh * it.y / 100;
+      if (it.e) {
+        const s = layout === "split-v" ? it.s * 0.8 : it.s;
+        out += `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central" ${it.flip ? `transform="translate(${2 * x} 0) scale(-1 1)"` : ""}>${it.e}</text>`;
+      } else if (it.t) out += memeText(it.t, x, y, it.s, { fill: it.fill, stroke: it.stroke, max: layout === "single" ? 14 : 16 });
+    });
+    if (p.caption) out += memeText(p.caption, bx + bw / 2, by + bh - 24, 22, { max: 16 });
+    if (i > 0) out += layout === "split-h" ? `<line x1="${bx}" y1="0" x2="${bx}" y2="${H}" stroke="#000" stroke-width="3"/>` : `<line x1="0" y1="${by}" x2="${W}" y2="${by}" stroke="#000" stroke-width="3"/>`;
+  });
+  if (top) { const n = wrapText(top, 22).length; out += memeText(top, W / 2, 20 + (n * 30 * 1.08) / 2, 30, { max: 22 }); }
+  if (bottom) { const n = wrapText(bottom, 26).length; out += memeText(bottom, W / 2, H - 16 - (n * 26 * 1.08) / 2, 26, { max: 26 }); }
+  out += `<defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient></defs></svg>`;
+  return out;
+}
+
+/* ---------- Modal ---------- */
+const overlay = $("#overlay"), modal = $("#modal");
+let lastFocus = null;
+function openModal(html, cls = "") {
+  lastFocus = document.activeElement;
+  modal.className = "modal " + cls; modal.innerHTML = html;
+  overlay.hidden = false; document.body.classList.add("modal-open");
+  requestAnimationFrame(() => overlay.classList.add("show"));
+  setTimeout(() => (modal.querySelector("[data-autofocus]") || modal.querySelector("button"))?.focus({ preventScroll: true }), 50);
+  modal.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeModal));
+}
+function closeModal() {
+  overlay.classList.remove("show"); document.body.classList.remove("modal-open");
+  setTimeout(() => { overlay.hidden = true; modal.innerHTML = ""; lastFocus?.focus?.({ preventScroll: true }); }, 300);
+}
+overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+/* =====================================================================
+   MODO 1 — MEMES
+   ===================================================================== */
+const MEME_COLORS = ["#FFF8EA", "#9DB08E", "#E4CF9F", "#6F8766"];
+const MEME_TEXT   = ["#5F7458", "#FFFFFF", "#6B5124", "#FFF8EA"];
+let memesDone = new Set(store.get(KEYS.memes, []));
+
+const memeWheel = new Wheel({
+  svg: $("#memeWheel"), area: $("#memeWheelArea"), button: $("#memeSpin"),
+  labels: MEMES_DATA.map(m => m.short), colors: MEME_COLORS, textColors: MEME_TEXT,
+  fontSize: 15, labelOffset: 16, duration: 5200,
+  onEnd: (i) => showMeme(MEMES_DATA[i]),
+});
+
+function showMeme(m) {
+  Sound.win(); Confetti.celebrate();
+  const done = memesDone.has(m.id);
+  openModal(`
+    <button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow"><svg class="icon"><use href="#i-camera"/></svg>Tu reto fotográfico</span>
+    <h2 id="modalTitle">${esc(m.name)}</h2>
+    <div class="meme-visual" id="memeVisual">${renderMemeArt({ ...m, imageUrl: "" })}</div>
+    <div class="meta-row">
+      <span class="pill"><svg class="icon"><use href="#i-users"/></svg>${esc(m.people)}</span>
+      <span class="pill gold">${esc(m.subtitle)}</span>
+      ${done ? `<span class="pill"><svg class="icon"><use href="#i-check"/></svg>Ya lo hiciste</span>` : ""}
+    </div>
+    <h3>Cómo imitarlo en la mesa</h3>
+    <p class="instructions">${esc(m.instructions)}</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="memeSave" data-autofocus><svg class="icon"><use href="#i-camera"/></svg>¡Foto lista! (Guardar reto)</button>
+      <button class="btn btn-ghost" id="memeAgain"><svg class="icon"><use href="#i-rotate"/></svg>Volver a girar</button>
+    </div>
+    ${CONFIG.hashtag ? `<p class="share-note">Comparte tu foto con <strong>${esc(CONFIG.hashtag)}</strong></p>` : ""}
+  `);
+  loadMemePhoto(m, $("#memeVisual"));
+  $("#memeSave").addEventListener("click", () => {
+    memesDone.add(m.id); store.set(KEYS.memes, [...memesDone]); renderMemeProgress();
+    closeModal(); Sound.ok(); Confetti.small();
+    toast(memesDone.size === MEMES_DATA.length ? "🏆 ¡Completaste los 10 memes! Leyenda de la boda." : `¡Reto guardado! Llevas ${memesDone.size} de ${MEMES_DATA.length} 🎉`);
+  });
+  $("#memeAgain").addEventListener("click", () => { closeModal(); setTimeout(() => memeWheel.spin(), 380); });
+}
+
+// Busca la foto original (imageUrl o img/<id>.<ext>) y reemplaza la ilustración si existe
+const IMG_EXTS = ["jpg", "jpeg", "png", "webp", "gif"];
+const photoCache = {};
+function loadMemePhoto(m, box) {
+  const srcs = m.imageUrl ? [m.imageUrl] : IMG_EXTS.map(e => `${CONFIG.imageFolder}${m.id}.${e}`);
+  const show = (src) => { if (!box.isConnected) return; box.innerHTML = `<img src="${esc(src)}" alt="Meme original: ${esc(m.name)}">`; };
+  if (photoCache[m.id] !== undefined) { if (photoCache[m.id]) show(photoCache[m.id]); return; }
+  const tryAt = (i) => {
+    if (i >= srcs.length) { photoCache[m.id] = null; return; }
+    const img = new Image();
+    img.onload = () => { photoCache[m.id] = srcs[i]; show(srcs[i]); };
+    img.onerror = () => tryAt(i + 1);
+    img.src = srcs[i];
+  };
+  tryAt(0);
+}
+
+function renderMemeProgress() {
+  const n = memesDone.size, total = MEMES_DATA.length;
+  $("#memeCount").textContent = `${n}/${total}`;
+  $("#memeBar").style.width = `${(n / total) * 100}%`;
+  $("#memeChips").innerHTML = MEMES_DATA.map(m => `<span class="chip ${memesDone.has(m.id) ? "done" : ""}">${memesDone.has(m.id) ? "✓" : "○"} ${esc(m.short)}</span>`).join("");
+}
+
+/* =====================================================================
+   MODO 2 — MISIONES SECRETAS
+   ===================================================================== */
+const SPY_COLORS = ["#2F3D33", "#3E5143", "#C8A15A"];
+const SPY_TEXT   = ["#E4CF9F", "#F4EAD3", "#24302A"];
+const SPY_CONFETTI = ["#C8A15A", "#E4CF9F", "#24302A", "#F4EAD3", "#a52a2a"];
+let activeMission = store.get(KEYS.mission, null);
+let missionsDone = new Set(store.get(KEYS.missionsDone, []));
+
+const spyWheel = new Wheel({
+  svg: $("#spyWheel"), area: $("#spyWheelArea"), button: $("#spySpin"),
+  labels: MISSIONS_DATA.map((m, i) => String(i + 1).padStart(2, "0")), colors: SPY_COLORS, textColors: SPY_TEXT,
+  fontSize: 13, labelOffset: 10, duration: 5800, spy: true,
+  onEnd: (i) => showMission(MISSIONS_DATA[i]),
+});
+
+function decrypt(el, finalText) {
+  if (reduceMotion) { el.textContent = finalText; return; }
+  const chars = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789#%&*", total = 22; let f = 0;
+  const step = () => {
+    f++;
+    el.textContent = finalText.split("").map((ch, i) => ch === " " ? " " : (i < (f / total) * finalText.length ? ch : chars[randInt(chars.length)])).join("");
+    if (f < total) setTimeout(step, 38); else el.textContent = finalText;
+  };
+  step();
+}
+
+function showMission(m) {
+  Sound.spy(); Confetti.celebrate(SPY_CONFETTI);
+  const code = `007-${String(m.id).padStart(2, "0")}`;
+  openModal(`
+    <button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="tab-label">EXPEDIENTE SECRETO</span>
+    <div class="sheet">
+      <div class="stamp">CONFIDENCIAL</div>
+      <div class="file-no"><span>Nº ${code}</span><span>Nivel: <span class="redacted">xxxxxx</span></span></div>
+      <div style="font-size:.78rem;letter-spacing:.14em;color:#6b5f45">MISIÓN #${String(m.id).padStart(2, "0")}</div>
+      <h2 id="modalTitle" data-final="${esc(m.title)}"></h2>
+      <p class="instructions">${esc(m.text)}</p>
+      <p class="footnote">Este mensaje no se autodestruirá: se guardará en tu teléfono cuando aceptes la misión. No se lo cuentes a nadie. 🤫</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="missionAccept" data-autofocus><svg class="icon"><use href="#i-shield"/></svg>¡Misión Aceptada!</button>
+      <button class="btn-link" id="missionChange" style="justify-self:center">Cambiar misión</button>
+    </div>
+  `, "dossier");
+  decrypt($("#modalTitle"), m.title);
+  $("#missionAccept").addEventListener("click", () => {
+    activeMission = { id: m.id, acceptedAt: Date.now() }; store.set(KEYS.mission, activeMission);
+    renderActiveMission(); closeModal(); Sound.ok();
+    toast("🕵️ Misión aceptada. Quedó guardada en este teléfono.");
+  });
+  $("#missionChange").addEventListener("click", () => { closeModal(); setTimeout(() => spyWheel.spin(), 380); });
+}
+
+function renderActiveMission() {
+  const box = $("#activeMission");
+  const m = activeMission && MISSIONS_DATA.find(x => x.id === activeMission.id);
+  if (!m) { box.innerHTML = ""; }
+  else {
+    box.innerHTML = `
+      <div class="active-mission">
+        <h4>▲ MISIÓN ACTIVA · Nº 007-${String(m.id).padStart(2, "0")}</h4>
+        <h3>${esc(m.title)}</h3>
+        <p>${esc(m.text)}</p>
+        <div class="am-actions">
+          <button class="btn btn-primary btn-sm" id="missionDone"><svg class="icon"><use href="#i-check"/></svg>¡Misión cumplida!</button>
+          <button class="btn btn-ghost btn-sm" id="missionDrop">Abandonar</button>
+        </div>
+      </div>`;
+    $("#missionDone").addEventListener("click", () => {
+      missionsDone.add(m.id); store.set(KEYS.missionsDone, [...missionsDone]);
+      activeMission = null; store.del(KEYS.mission); renderActiveMission();
+      Sound.win(); Confetti.celebrate(SPY_CONFETTI); toast("🎖️ ¡Excelente trabajo, agente! Gira por otra misión.");
+    });
+    $("#missionDrop").addEventListener("click", () => { activeMission = null; store.del(KEYS.mission); renderActiveMission(); toast("Misión abandonada. Nadie se enterará. 😉"); });
+  }
+  const n = missionsDone.size;
+  $("#spyStats").textContent = n ? `Misiones cumplidas: ${n} de ${MISSIONS_DATA.length}` : "Agente sin misiones cumplidas… todavía.";
+}
+
+/* =====================================================================
+   TABS, TEXTOS Y ARRANQUE
+   ===================================================================== */
+function setTab(name, push = true) {
+  const tabs = $("#tabs"); tabs.dataset.active = name;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+  $("#panel-memes").hidden = name !== "memes"; $("#panel-mision").hidden = name !== "mision";
+  document.querySelector('meta[name="theme-color"]').content = name === "mision" ? "#24302A" : "#FBF7EF";
+  if (push) history.replaceState(null, "", "#" + name);
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+$("#tabs").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const next = $("#tabs").dataset.active === "memes" ? "mision" : "memes"; setTab(next); $(`#tab-${next}`).focus(); } });
+
+function applyConfig() {
+  $("#titleTxt").textContent = CONFIG.title;
+  $("#subtitleTxt").textContent = CONFIG.subtitle;
+  $("#coupleTxt").textContent = CONFIG.couple;
+  $("#footerCouple").textContent = CONFIG.couple || "los novios";
+  $("#hashtagHint").innerHTML = CONFIG.hashtag ? `Sube tus fotos con <strong>${esc(CONFIG.hashtag)}</strong> 💛` : "";
+  document.title = `${CONFIG.title} · Juegos para invitados`;
+}
+function renderSoundBtn() { $("#soundBtn use").setAttribute("href", Sound.on ? "#i-vol" : "#i-mute"); }
+$("#soundBtn").addEventListener("click", () => { const on = Sound.toggle(); renderSoundBtn(); toast(on ? "🔊 Sonido activado" : "🔇 Sonido silenciado"); });
+
+/* ---------- Compartir con QR ---------- */
+function appUrl() { if (CONFIG.appUrl) return CONFIG.appUrl; const u = new URL(location.href); u.hash = ""; u.search = ""; return u.href.replace(/index\.html$/, ""); }
+function qrSvg(text) { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+$("#shareBtn").addEventListener("click", () => {
+  const url = appUrl();
+  openModal(`
+    <button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow"><svg class="icon"><use href="#i-qr"/></svg>Comparte la app</span>
+    <h2 id="modalTitle">Escanea y juega</h2>
+    <p style="color:var(--ink-soft)">Muéstrale este código a quien esté a tu lado para que también pueda jugar.</p>
+    <div class="qr-box">${qrSvg(url)}</div>
+    <p class="url-line">${esc(url)}</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="copyUrl" data-autofocus><svg class="icon"><use href="#i-copy"/></svg>Copiar enlace</button>
+      <a class="btn btn-ghost" href="qr.html" style="text-decoration:none"><svg class="icon"><use href="#i-qr"/></svg>Tarjetas QR para imprimir</a>
+    </div>`);
+  $("#copyUrl").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); toast("Enlace copiado 📋"); } catch { toast("Mantén presionado el enlace para copiarlo"); }
+  });
+});
+
+let resetArmed = false;
+$("#resetBtn").addEventListener("click", (e) => {
+  if (!resetArmed) { resetArmed = true; e.target.textContent = "¿Seguro? Toca otra vez para borrar todo"; setTimeout(() => { resetArmed = false; e.target.textContent = "Reiniciar mi progreso"; }, 4000); return; }
+  [KEYS.memes, KEYS.mission, KEYS.missionsDone].forEach(store.del);
+  memesDone = new Set(); missionsDone = new Set(); activeMission = null;
+  renderMemeProgress(); renderActiveMission(); resetArmed = false; e.target.textContent = "Reiniciar mi progreso"; toast("Progreso reiniciado ✨");
+});
+
+applyConfig(); renderSoundBtn(); renderMemeProgress(); renderActiveMission();
+setTab(location.hash === "#mision" ? "mision" : "memes", false);
+// Pequeña bienvenida con confeti
+setTimeout(() => Confetti.small(), 500);
+</script>
+</body>
+</html>
