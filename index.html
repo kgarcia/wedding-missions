@@ -184,6 +184,17 @@ header.hero{ text-align:center; padding:calc(26px + env(safe-area-inset-top)) 12
 .qr-box{background:#fff;border-radius:18px;padding:16px;margin:14px auto 10px;max-width:280px;box-shadow:inset 0 0 0 1px rgba(200,161,90,.35)}
 .qr-box svg{display:block;width:100%;height:auto}
 .url-line{font-size:.82rem;color:var(--ink-soft);word-break:break-all;text-align:center}
+.greet{font-weight:600;color:var(--sage-dark);margin:-2px 0 6px;font-size:1rem}
+.greet button{font-size:.78rem;font-weight:500;color:var(--ink-soft);text-decoration:underline;margin-left:4px}
+.name-input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--gold-soft);background:#fff;color:var(--ink);outline:none;text-align:center}
+.name-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,161,90,.18)}
+.welcome{text-align:center}
+.welcome .big{font-size:3rem;line-height:1;margin:6px 0 4px}
+.welcome h2{margin:6px 0 6px!important}
+.album-cta{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:#F6EDD8;color:var(--ink);text-decoration:none}
+.album-cta b{display:block;font-size:.95rem}.album-cta small{color:var(--ink-soft);font-size:.8rem}
+.album-cta .ico{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:1.3rem;flex:none}
+a.btn{text-decoration:none}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:70;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:.9rem;font-weight:500;
   transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -225,6 +236,7 @@ footer .heart{color:#c76b6b}
     <div class="ornament"><svg class="icon"><use href="#i-heart"/></svg></div>
     <div class="couple" id="coupleTxt"></div>
     <h1 id="titleTxt"></h1>
+    <p class="greet" id="greet" hidden></p>
     <p class="sub" id="subtitleTxt"></p>
   </header>
 
@@ -255,6 +267,7 @@ footer .heart{color:#c76b6b}
       <div class="progress-head"><h3>Tus retos completados</h3><span id="memeCount">0/10</span></div>
       <div class="bar"><i id="memeBar"></i></div>
       <div class="chips" id="memeChips"></div>
+      <div id="albumSlot"></div>
     </div>
     <p class="hint" id="hashtagHint"></p>
   </section>
@@ -2600,6 +2613,7 @@ const CONFIG = {
   subtitle: "Gira la ruleta, cumple el reto y ayúdanos a llenar la noche de recuerdos.",
   hashtag:  "#JoseYValentina",                  // Hashtag para compartir fotos ("" para ocultar)
   soundOnByDefault: true,
+  albumUrl: "https://photos.app.goo.gl/ckKawyMNtEAmMGtr8", // Enlace PARA COMPARTIR del álbum ("" para ocultar)
   imageFolder: "img/",
   appUrl: "https://kgarcia.github.io/wedding-missions/", // URL pública para el QR ("" = usa la dirección actual)                           // Carpeta con las fotos originales de los memes
 };
@@ -2782,7 +2796,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 const SVGNS = "http://www.w3.org/2000/svg";
 
 /* ---------- Almacenamiento seguro ---------- */
-const KEYS = { memes: "boda.memesDone.v1", mission: "boda.activeMission.v1", missionsDone: "boda.missionsDone.v1", sound: "boda.sound.v1" };
+const KEYS = { memes: "boda.memesDone.v1", mission: "boda.activeMission.v1", missionsDone: "boda.missionsDone.v1", sound: "boda.sound.v1", name: "boda.guestName.v1" };
 const store = {
   get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch { return fb; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -2967,7 +2981,9 @@ function renderMemeArt(m) {
 /* ---------- Modal ---------- */
 const overlay = $("#overlay"), modal = $("#modal");
 let lastFocus = null;
-function openModal(html, cls = "") {
+let modalLocked = false;
+function openModal(html, cls = "", locked = false) {
+  modalLocked = locked;
   lastFocus = document.activeElement;
   modal.className = "modal " + cls; modal.innerHTML = html;
   overlay.hidden = false; document.body.classList.add("modal-open");
@@ -2979,8 +2995,8 @@ function closeModal() {
   overlay.classList.remove("show"); document.body.classList.remove("modal-open");
   setTimeout(() => { overlay.hidden = true; modal.innerHTML = ""; lastFocus?.focus?.({ preventScroll: true }); }, 300);
 }
-overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
-addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+overlay.addEventListener("click", e => { if (e.target === overlay && !modalLocked) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden && !modalLocked) closeModal(); });
 
 /* ---------- Toast ---------- */
 let toastT;
@@ -3005,7 +3021,7 @@ function showMeme(m) {
   const done = memesDone.has(m.id);
   openModal(`
     <button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
-    <span class="eyebrow"><svg class="icon"><use href="#i-camera"/></svg>Tu reto fotográfico</span>
+    <span class="eyebrow"><svg class="icon"><use href="#i-camera"/></svg>${guestName ? esc(guestName) + ", tu reto" : "Tu reto fotográfico"}</span>
     <h2 id="modalTitle">${esc(m.name)}</h2>
     <div class="meme-visual" id="memeVisual">${renderMemeArt({ ...m, imageUrl: "" })}</div>
     <div class="meta-row">
@@ -3024,10 +3040,33 @@ function showMeme(m) {
   loadMemePhoto(m, $("#memeVisual"));
   $("#memeSave").addEventListener("click", () => {
     memesDone.add(m.id); store.set(KEYS.memes, [...memesDone]); renderMemeProgress();
-    closeModal(); Sound.ok(); Confetti.small();
-    toast(memesDone.size === MEMES_DATA.length ? "🏆 ¡Completaste los 10 memes! Leyenda de la boda." : `¡Reto guardado! Llevas ${memesDone.size} de ${MEMES_DATA.length} 🎉`);
+    Sound.ok(); Confetti.small();
+    const msg = memesDone.size === MEMES_DATA.length ? "🏆 ¡Completaste los 10 memes! Leyenda de la boda." : `¡Reto guardado! Llevas ${memesDone.size} de ${MEMES_DATA.length} 🎉`;
+    if (!CONFIG.albumUrl) { closeModal(); toast(msg); return; }
+    showUploadPrompt(m, msg);
   });
   $("#memeAgain").addEventListener("click", () => { closeModal(); setTimeout(() => memeWheel.spin(), 380); });
+}
+
+// Después de guardar un reto: invita a subir la foto al álbum compartido
+function albumCard(sub) {
+  return CONFIG.albumUrl ? `<a class="album-cta" href="${esc(CONFIG.albumUrl)}" target="_blank" rel="noopener">
+    <span class="ico">📷</span><span><b>Subir fotos al álbum de los novios</b><small>${esc(sub)}</small></span></a>` : "";
+}
+function showUploadPrompt(m, msg) {
+  openModal(`
+    <button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="welcome">
+      <div class="big">🎉</div>
+      <h2 id="modalTitle">${esc(msg)}</h2>
+      <p style="color:var(--ink-soft)">Sube tu foto de <strong>${esc(m.name)}</strong> al álbum de ${esc(CONFIG.couple || "los novios")} para que la vean después.</p>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-gold" href="${esc(CONFIG.albumUrl)}" target="_blank" rel="noopener" data-autofocus>📷 Subir foto al álbum</a>
+      <button class="btn btn-ghost" data-close>Seguir jugando</button>
+    </div>
+    <p class="share-note">Tip: en el álbum, agrega un comentario con tu nombre${guestName ? ` (<strong>${esc(guestName)}</strong>)` : ""} y el meme.</p>
+  `);
 }
 
 // Busca la foto original (imageUrl o img/<id>.<ext>) y reemplaza la ilustración si existe
@@ -3089,7 +3128,7 @@ function showMission(m) {
     <span class="tab-label">EXPEDIENTE SECRETO</span>
     <div class="sheet">
       <div class="stamp">CONFIDENCIAL</div>
-      <div class="file-no"><span>Nº ${code}</span><span>Nivel: <span class="redacted">xxxxxx</span></span></div>
+      <div class="file-no"><span>Nº ${code}</span><span>Agente: ${guestName ? esc(guestName.toUpperCase()) : '<span class="redacted">xxxxxx</span>'}</span></div>
       <div style="font-size:.78rem;letter-spacing:.14em;color:#6b5f45">MISIÓN #${String(m.id).padStart(2, "0")}</div>
       <h2 id="modalTitle" data-final="${esc(m.title)}"></h2>
       <p class="instructions">${esc(m.text)}</p>
@@ -3127,7 +3166,7 @@ function renderActiveMission() {
     $("#missionDone").addEventListener("click", () => {
       missionsDone.add(m.id); store.set(KEYS.missionsDone, [...missionsDone]);
       activeMission = null; store.del(KEYS.mission); renderActiveMission();
-      Sound.win(); Confetti.celebrate(SPY_CONFETTI); toast("🎖️ ¡Excelente trabajo, agente! Gira por otra misión.");
+      Sound.win(); Confetti.celebrate(SPY_CONFETTI); toast(`🎖️ ¡Excelente trabajo, agente${guestName ? " " + guestName : ""}! Gira por otra misión.`);
     });
     $("#missionDrop").addEventListener("click", () => { activeMission = null; store.del(KEYS.mission); renderActiveMission(); toast("Misión abandonada. Nadie se enterará. 😉"); });
   }
@@ -3180,6 +3219,35 @@ $("#shareBtn").addEventListener("click", () => {
   });
 });
 
+/* ---------- Nombre del invitado ---------- */
+let guestName = store.get(KEYS.name, "");
+function renderGreeting() {
+  const g = $("#greet");
+  if (!guestName) { g.hidden = true; return; }
+  g.hidden = false; g.innerHTML = `¡Hola, ${esc(guestName)}! 👋 <button id="changeName">cambiar</button>`;
+  $("#changeName").addEventListener("click", () => askName(true));
+}
+function askName(canClose = false) {
+  openModal(`
+    ${canClose ? `<button class="close-x" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>` : ""}
+    <form class="welcome" id="nameForm">
+      <div class="big">🥂</div>
+      <span class="eyebrow">Boda de ${esc(CONFIG.couple || "los novios")}</span>
+      <h2 id="modalTitle">¿Cómo te llamas?</h2>
+      <p style="color:var(--ink-soft);margin-bottom:14px">Así sabremos quién cumplió cada reto y cada misión.</p>
+      <input class="name-input" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="Tu nombre" value="${esc(guestName)}" data-autofocus required>
+      <div class="modal-actions"><button class="btn btn-primary" type="submit">¡Empezar a jugar!</button></div>
+    </form>`, "", !canClose);
+  $("#nameForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("#nameIn").value.trim().replace(/\s+/g, " ");
+    if (!v) { $("#nameIn").focus(); return; }
+    const first = !guestName; guestName = v; store.set(KEYS.name, v); renderGreeting(); closeModal();
+    if (first) { Sound.unlock(); Confetti.small(); }
+    toast(`¡Bienvenido/a, ${v}! 🎉`);
+  });
+}
+
 let resetArmed = false;
 $("#resetBtn").addEventListener("click", (e) => {
   if (!resetArmed) { resetArmed = true; e.target.textContent = "¿Seguro? Toca otra vez para borrar todo"; setTimeout(() => { resetArmed = false; e.target.textContent = "Reiniciar mi progreso"; }, 4000); return; }
@@ -3188,7 +3256,9 @@ $("#resetBtn").addEventListener("click", (e) => {
   renderMemeProgress(); renderActiveMission(); resetArmed = false; e.target.textContent = "Reiniciar mi progreso"; toast("Progreso reiniciado ✨");
 });
 
-applyConfig(); renderSoundBtn(); renderMemeProgress(); renderActiveMission();
+applyConfig(); renderSoundBtn(); renderMemeProgress(); renderActiveMission(); renderGreeting();
+$("#albumSlot").innerHTML = albumCard("Comparte ahí tus fotos de los retos");
+if (!guestName) setTimeout(() => askName(false), 700);
 setTab(location.hash === "#mision" ? "mision" : "memes", false);
 // Pequeña bienvenida con confeti
 setTimeout(() => Confetti.small(), 500);
